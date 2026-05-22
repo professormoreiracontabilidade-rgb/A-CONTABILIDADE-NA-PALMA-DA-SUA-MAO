@@ -1,0 +1,675 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>348 Dicas Premium CFC/FGV</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:linear-gradient(180deg,#190105,#3b0710,#120003);
+  color:white;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  padding:14px;
+}
+
+.header{
+  background:linear-gradient(135deg,#6d0014,#b40024,#ff3754);
+  padding:22px 16px;
+  border-radius:26px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(0,0,0,.35);
+}
+
+.header h1{
+  margin:0;
+  font-size:28px;
+  font-weight:900;
+}
+
+.header p{
+  margin:8px 0 0;
+  font-size:15px;
+  font-weight:bold;
+}
+
+.progress-box{
+  margin:16px 0;
+  background:#ffffff22;
+  border-radius:20px;
+  padding:10px;
+}
+
+.progress-text{
+  text-align:center;
+  font-size:15px;
+  font-weight:bold;
+  margin-bottom:8px;
+}
+
+.bar{
+  height:13px;
+  background:#ffffff33;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.bar-fill{
+  height:100%;
+  width:0%;
+  background:linear-gradient(90deg,#ffd700,#ff7a00);
+  transition:.3s;
+}
+
+.card{
+  min-height:410px;
+  background:#fff8f0;
+  color:#190006;
+  border-radius:30px;
+  padding:28px 22px;
+  display:flex;
+  flex-direction:column;
+  justify-content:center;
+  align-items:center;
+  text-align:center;
+  box-shadow:0 12px 35px rgba(0,0,0,.45);
+  margin-top:14px;
+  transition:.25s;
+}
+
+.badge{
+  background:#8b0018;
+  color:white;
+  padding:8px 16px;
+  border-radius:20px;
+  font-weight:900;
+  font-size:15px;
+  margin-bottom:22px;
+}
+
+.tip{
+  font-size:29px;
+  line-height:1.28;
+  font-weight:900;
+}
+
+.keyword{
+  margin-top:24px;
+  background:#ffe3e3;
+  color:#730015;
+  padding:12px 16px;
+  border-radius:18px;
+  font-size:18px;
+  font-weight:900;
+}
+
+.controls{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:10px;
+  margin-top:16px;
+}
+
+button{
+  border:none;
+  border-radius:18px;
+  padding:16px 10px;
+  font-size:17px;
+  font-weight:900;
+  cursor:pointer;
+}
+
+.prev{background:#3b3b3b;color:#fff}
+.next{background:#b40024;color:#fff}
+
+.actions{
+  margin-top:12px;
+  display:grid;
+  gap:10px;
+}
+
+.restart{
+  background:#ffd700;
+  color:#2b0007;
+}
+
+.jump-title{
+  margin-top:18px;
+  background:#fff;
+  color:#7a0015;
+  padding:12px;
+  border-radius:18px;
+  text-align:center;
+  font-size:18px;
+  font-weight:900;
+}
+
+.grid{
+  margin-top:10px;
+  display:grid;
+  grid-template-columns:repeat(10,1fr);
+  gap:6px;
+  max-height:250px;
+  overflow-y:auto;
+  padding:8px;
+  background:#ffffff22;
+  border-radius:18px;
+}
+
+.num{
+  background:#fff;
+  color:#850018;
+  border-radius:10px;
+  padding:9px 0;
+  font-size:13px;
+  font-weight:900;
+  text-align:center;
+  cursor:pointer;
+}
+
+.num.active{
+  background:#ffd700;
+  color:#180005;
+}
+
+.footer{
+  margin-top:18px;
+  text-align:center;
+  font-size:14px;
+  line-height:1.4;
+  font-weight:900;
+  color:#fff;
+  padding-bottom:20px;
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+  <div class="header">
+    <h1>300 DICAS PREMIUM</h1>
+    <p>Revisão rápida de Contabilidade para CFC/FGV</p>
+  </div>
+
+  <div class="progress-box">
+    <div class="progress-text" id="progressText"></div>
+    <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+  </div>
+
+  <div class="card" id="card">
+    <div class="badge" id="badge"></div>
+    <div class="tip" id="tip"></div>
+    <div class="keyword" id="keyword"></div>
+  </div>
+
+  <div class="controls">
+    <button class="prev" onclick="prevTip()">⬅ Voltar</button>
+    <button class="next" onclick="nextTip()">Próxima ➡</button>
+  </div>
+
+  <div class="actions">
+    <button class="restart" onclick="restart()">🔄 Recomeçar revisão</button>
+  </div>
+
+  <div class="jump-title">Escolha diretamente uma dica</div>
+  <div class="grid" id="grid"></div>
+
+  <div class="footer">
+    Curso de Contabilidade Professor Moreira<br>
+    WhatsApp: (61) 98532-3574<br>
+    Revisão final de véspera de prova
+  </div>
+
+</div>
+
+<script>
+const dicas = [
+["A Contabilidade é uma ciência social.","Ciência contábil"],
+["O objeto da Contabilidade é o patrimônio.","Objeto"],
+["Patrimônio é o conjunto de bens, direitos e obrigações.","Patrimônio"],
+["Bens e direitos formam o ativo.","Ativo"],
+["Obrigações formam o passivo exigível.","Passivo"],
+["Ativo = Passivo + Patrimônio Líquido.","Equação"],
+["Patrimônio Líquido = Ativo - Passivo.","PL"],
+["Ativo maior que passivo gera situação líquida positiva.","SL positiva"],
+["Ativo igual ao passivo gera situação líquida nula.","SL nula"],
+["Passivo maior que ativo gera passivo a descoberto.","PL negativo"],
+["Passivo a descoberto é patrimônio líquido negativo.","Atenção"],
+["Ativo representa aplicações de recursos.","Aplicações"],
+["Passivo e PL representam origens de recursos.","Origens"],
+["No balanço, ativo fica à esquerda.","Balanço"],
+["Passivo e PL ficam à direita no balanço.","Balanço"],
+["A finalidade da Contabilidade é fornecer informações úteis.","Finalidade"],
+["A informação contábil ajuda na tomada de decisão.","Decisão"],
+["Usuários internos são gestores e administradores.","Internos"],
+["Usuários externos são investidores, credores e governo.","Externos"],
+["A Contabilidade controla o patrimônio e suas variações.","Controle"],
+["Receita aumenta o patrimônio líquido.","Receita"],
+["Despesa reduz o patrimônio líquido.","Despesa"],
+["Lucro aumenta o patrimônio líquido.","Lucro"],
+["Prejuízo reduz o patrimônio líquido.","Prejuízo"],
+["Conta é o instrumento de registro contábil.","Conta"],
+["Contas patrimoniais representam ativo, passivo e PL.","Patrimoniais"],
+["Contas de resultado representam receitas e despesas.","Resultado"],
+["Contas de resultado são encerradas no fim do período.","Encerramento"],
+["Patrimônio bruto é o total do ativo.","Patrimônio bruto"],
+["Situação líquida é sinônimo de patrimônio líquido.","Sinônimo"],
+["Bens podem ser materiais ou imateriais.","Bens"],
+["Bens materiais podem ser móveis ou imóveis.","Bens materiais"],
+["Bens imateriais integram o intangível.","Intangível"],
+["Direitos são valores a receber.","Direitos"],
+["Obrigações são valores a pagar.","Obrigações"],
+["Toda entidade contábil possui patrimônio próprio.","Entidade"],
+["O patrimônio da empresa não se confunde com o dos sócios.","Entidade"],
+["Sem patrimônio, não há entidade contábil.","Entidade"],
+["Fatos contábeis alteram o patrimônio.","Fatos"],
+["Atos administrativos não alteram imediatamente o patrimônio.","Atos"],
+["Fatos permutativos não alteram o PL.","Permutativo"],
+["Fatos modificativos alteram o PL.","Modificativo"],
+["Fatos mistos envolvem permuta e alteração do PL.","Misto"],
+["Aspecto qualitativo mostra a natureza dos elementos.","Qualitativo"],
+["Aspecto quantitativo mostra o valor monetário.","Quantitativo"],
+["Escrituração é técnica contábil.","Escrituração"],
+["Demonstrações contábeis são técnicas contábeis.","Demonstrações"],
+["Auditoria é técnica contábil.","Auditoria"],
+["Análise de balanços é técnica contábil.","Análise"],
+["O balanço evidencia a posição patrimonial e financeira.","BP"],
+["Ativo, passivo e PL compõem a posição patrimonial.","Elementos"],
+["Receitas e despesas explicam o desempenho.","Resultado"],
+["O exercício social normalmente tem duração de um ano.","Exercício"],
+["O ciclo operacional pode definir curto e longo prazo.","Ciclo"],
+["Caixa é ativo.","Caixa"],
+["Bancos com saldo positivo são ativo.","Bancos"],
+["Duplicatas a receber são ativo.","Direitos"],
+["Estoques são ativo.","Estoques"],
+["Imóveis de uso são ativo imobilizado.","Imobilizado"],
+["Fornecedores são passivo.","Fornecedores"],
+["Empréstimos a pagar são passivo.","Empréstimos"],
+["Salários a pagar são passivo.","Salários"],
+["Impostos a recolher são passivo.","Impostos"],
+["Capital social integra o patrimônio líquido.","Capital"],
+["Reservas de lucros integram o patrimônio líquido.","Reservas"],
+["Ações em tesouraria reduzem o PL.","Redutora"],
+["Depreciação acumulada reduz o ativo.","Redutora"],
+["Provisão para perdas reduz o ativo correspondente.","Provisão"],
+["Juros ativos a transcorrer reduzem direitos.","Retificadora"],
+["Juros passivos a transcorrer reduzem obrigações.","Retificadora"],
+["PL positivo indica situação favorável.","Favorável"],
+["PL negativo indica situação desfavorável.","Desfavorável"],
+["PL nulo indica situação equilibrada.","Equilibrada"],
+["Prejuízo acumulado não significa necessariamente PL negativo.","Pegadinha"],
+["Débito aumenta ativo.","Débito"],
+["Crédito reduz ativo.","Crédito"],
+["Crédito aumenta passivo.","Crédito"],
+["Débito reduz passivo.","Débito"],
+["Débito aumenta despesa.","Despesa"],
+["Crédito aumenta receita.","Receita"],
+["Ativo tem natureza devedora.","Natureza"],
+["Passivo tem natureza credora.","Natureza"],
+["PL geralmente tem natureza credora.","Natureza"],
+["Despesa tem natureza devedora.","Natureza"],
+["Receita tem natureza credora.","Natureza"],
+["Partidas dobradas exigem débito e crédito.","Partidas dobradas"],
+["Todo débito corresponde a crédito de igual valor.","Partidas dobradas"],
+["Total de débitos deve ser igual ao total de créditos.","Equilíbrio"],
+["Passivo total inclui passivo exigível e PL.","Passivo total"],
+["Passivo exigível são dívidas com terceiros.","Terceiros"],
+["PL representa capital próprio.","Capital próprio"],
+["Capital de terceiros é o passivo exigível.","Capital de terceiros"],
+["Capital próprio é o patrimônio líquido.","Capital próprio"],
+["Contabilidade serve ao planejamento.","Planejamento"],
+["Contabilidade serve ao controle.","Controle"],
+["Contabilidade serve à análise.","Análise"],
+["Contabilidade serve à decisão.","Decisão"],
+["Investidores usam a Contabilidade para decidir investir.","Investidores"],
+["Credores analisam capacidade de pagamento.","Credores"],
+["Fornecedores observam continuidade e pagamento.","Fornecedores"],
+["Clientes podem avaliar continuidade da entidade.","Clientes"],
+["Governo usa dados contábeis para fiscalização.","Governo"],
+["Gestores usam informações detalhadas.","Gestores"],
+["Usuários externos usam informações gerais.","Externos"],
+["Contabilidade financeira atende principalmente externos.","Financeira"],
+["Contabilidade gerencial atende principalmente internos.","Gerencial"],
+["Contabilidade gerencial foca decisões futuras.","Gerencial"],
+["Informação oportuna pode ser mais útil que precisão tardia.","Oportunidade"],
+["Contabilidade pública é campo de aplicação.","Pública"],
+["Contabilidade comercial é campo de aplicação.","Comercial"],
+["Contabilidade industrial é campo de aplicação.","Industrial"],
+["A Contabilidade aplica-se a entidades com ou sem lucro.","Aplicação"],
+["A entidade não precisa visar lucro para ter Contabilidade.","Sem lucro"],
+["Informação útil é a base da Contabilidade.","Utilidade"],
+["Registro contábil acompanha o patrimônio.","Registro"],
+["Escrituração deve ser uniforme.","Uniformidade"],
+["Conciliação bancária compara banco e contabilidade.","Conciliação"],
+["Auditoria examina registros e demonstrações.","Auditoria"],
+["Análise interpreta situação econômica e financeira.","Análise"],
+["Demonstrações comunicam informações aos usuários.","Comunicação"],
+["Contabilidade é a linguagem dos negócios.","Linguagem"],
+["Patrimônio deve ser mensurado em moeda.","Mensuração"],
+["Bens são úteis e avaliáveis economicamente.","Bens"],
+["Direitos aumentam o ativo.","Direitos"],
+["Obrigações aumentam o passivo.","Obrigações"],
+["Desconto obtido pode gerar receita.","Desconto obtido"],
+["Desconto concedido pode gerar despesa.","Desconto concedido"],
+["Ativo não é sinônimo de obrigação.","Pegadinha"],
+["Ativo alto não significa dívida alta.","Pegadinha"],
+["Ativo total é igual ao passivo total.","Equilíbrio"],
+["Passivo exigível não é igual a passivo total.","Atenção"],
+["Patrimônio líquido pode ser negativo.","PL negativo"],
+["Situação líquida negativa é desfavorável.","Desfavorável"],
+["Situação líquida positiva é favorável.","Favorável"],
+["Situação líquida nula é equilibrada.","Equilibrada"],
+["Caixa aumenta por débito.","Caixa"],
+["Fornecedores aumentam por crédito.","Fornecedores"],
+["Capital social aumenta por crédito.","Capital"],
+["Despesa aumenta por débito.","Despesa"],
+["Receita aumenta por crédito.","Receita"],
+["Compra à vista troca ativo por ativo.","Permutativo"],
+["Pagamento de dívida reduz ativo e passivo.","Permutativo"],
+["Compra a prazo aumenta ativo e passivo.","Compra a prazo"],
+["Venda a prazo gera direito a receber.","Venda a prazo"],
+["Venda com lucro aumenta ativo e PL.","Venda com lucro"],
+["Recebimento de cliente troca direito por caixa.","Recebimento"],
+["Pagamento a fornecedor reduz caixa e obrigação.","Pagamento"],
+["Empréstimo recebido aumenta ativo e passivo.","Empréstimo"],
+["Integralização de capital aumenta ativo e PL.","Capital"],
+["Distribuição de dividendos reduz o PL.","Dividendos"],
+["Dividendos a pagar são passivo.","Dividendos"],
+["Adiantamento a fornecedor pode ser ativo.","Adiantamento"],
+["Adiantamento de cliente pode ser passivo.","Adiantamento"],
+["Despesa antecipada é ativo até ser apropriada.","Despesa antecipada"],
+["Receita antecipada é passivo até ser realizada.","Receita antecipada"],
+["Apropriar despesa antecipada reconhece despesa.","Apropriação"],
+["Realizar receita antecipada reconhece receita.","Apropriação"],
+["Situação financeira envolve capacidade de pagamento.","Financeira"],
+["Situação econômica envolve resultado.","Econômica"],
+["Liquidez mede capacidade de pagar obrigações.","Liquidez"],
+["Solvência mede capacidade de cobrir dívidas.","Solvência"],
+["Rentabilidade mede geração de resultado.","Rentabilidade"],
+["Endividamento mede uso de capital de terceiros.","Endividamento"],
+["Equação patrimonial é tema obrigatório.","Revisão"],
+["Objeto da Contabilidade sempre cai.","Revisão"],
+["Finalidade da Contabilidade sempre cai.","Revisão"],
+["Usuários da informação contábil são tema recorrente.","Revisão"],
+["Passivo a descoberto é pegadinha clássica.","Pegadinha"],
+["Contas redutoras exigem atenção.","Pegadinha"],
+["Ativo = bens + direitos.","Macete"],
+["Passivo = obrigações com terceiros.","Macete"],
+["PL = ativo menos passivo exigível.","Macete"],
+["Lucro aumenta PL; prejuízo reduz PL.","Macete"],
+["Receita aumenta PL; despesa reduz PL.","Macete"],
+["Débito aumenta ativo e despesa.","Macete"],
+["Crédito aumenta passivo, PL e receita.","Macete"],
+["Origem dos recursos: passivo e PL.","Macete"],
+["Aplicação dos recursos: ativo.","Macete"],
+["Balanço é uma fotografia do patrimônio.","Balanço"],
+["DRE evidencia desempenho do período.","DRE"],
+["Contas patrimoniais permanecem após o encerramento.","Patrimoniais"],
+["Contas de resultado são zeradas no encerramento.","Resultado"],
+["Apuração do resultado compara receitas e despesas.","Resultado"],
+["Resultado positivo é lucro.","Lucro"],
+["Resultado negativo é prejuízo.","Prejuízo"],
+["Resultado nulo ocorre quando receitas e despesas se igualam.","Resultado nulo"],
+["A Contabilidade transforma dados em informação útil.","Informação"],
+["Composição patrimonial mostra o que a entidade tem e deve.","Composição"],
+["Variação patrimonial mostra o que mudou.","Variação"],
+["Relevância ajuda o usuário a decidir.","Relevância"],
+["Fidedignidade exige informação completa, neutra e livre de erro relevante.","Fidedignidade"],
+["Comparabilidade permite comparar períodos e entidades.","Comparabilidade"],
+["Verificabilidade permite conferir a informação.","Verificabilidade"],
+["Tempestividade significa informação em tempo hábil.","Tempestividade"],
+["Compreensibilidade exige apresentação clara.","Compreensão"],
+["Essência econômica pode prevalecer sobre a forma.","Essência"],
+["Prudência evita superavaliação de ativos e receitas.","Prudência"],
+["Continuidade presume que a entidade seguirá operando.","Continuidade"],
+["Sem continuidade, a mensuração pode mudar.","Continuidade"],
+["Competência reconhece receitas e despesas quando ocorrem.","Competência"],
+["Regime de caixa considera entradas e saídas de dinheiro.","Caixa"],
+["Na Contabilidade societária predomina a competência.","Competência"],
+["Receita não depende de recebimento imediato.","Receita"],
+["Despesa não depende de pagamento imediato.","Despesa"],
+["Imobilizado reúne bens usados na atividade.","Imobilizado"],
+["Intangível reúne ativos sem substância física.","Intangível"],
+["Depreciação se liga a bens tangíveis.","Depreciação"],
+["Amortização se liga a intangíveis.","Amortização"],
+["Exaustão se liga a recursos naturais.","Exaustão"],
+["Provisões envolvem perdas ou obrigações estimadas.","Provisões"],
+["Estimativas contábeis não são necessariamente erro.","Estimativa"],
+["Documentação adequada dá suporte ao registro.","Documentação"],
+["Entidade separa empresa e sócios.","Entidade"],
+["Autonomia patrimonial é ideia central da entidade.","Autonomia"],
+["Ativo mostra onde os recursos estão aplicados.","Aplicação"],
+["Passivo e PL mostram de onde vieram os recursos.","Origem"],
+["Capital social representa investimento dos sócios.","Capital social"],
+["Reservas representam lucros retidos.","Reservas"],
+["Prejuízos acumulados reduzem o PL.","Prejuízos"],
+["Obrigações trabalhistas são passivo.","Trabalhistas"],
+["Obrigações fiscais são passivo.","Fiscais"],
+["Aplicações de liquidez imediata são ativo.","Aplicações"],
+["Estoques são bens destinados à venda ou produção.","Estoques"],
+["Cheque especial usado representa passivo.","Cheque especial"],
+["PL não é obrigação comum com terceiros.","PL"],
+["Passivo exigível envolve obrigação presente.","Passivo"],
+["A Contabilidade permite avaliar desempenho.","Desempenho"],
+["A Contabilidade permite avaliar riscos.","Riscos"],
+["A Contabilidade permite avaliar oportunidades.","Oportunidades"],
+["A revisão de véspera deve priorizar conceitos centrais.","Estratégia"],
+["Não confunda patrimônio bruto com patrimônio líquido.","Pegadinha"],
+["Patrimônio bruto é ativo total.","Patrimônio bruto"],
+["Patrimônio líquido é ativo menos passivo.","PL"],
+["Situação líquida pode ser positiva, nula ou negativa.","Situação líquida"],
+["Bens corpóreos têm existência física.","Corpóreos"],
+["Bens incorpóreos não têm existência física.","Incorpóreos"],
+["Direito é algo que a entidade tem a receber.","Direito"],
+["Obrigação é algo que a entidade tem a pagar.","Obrigação"],
+["Conta registra aumentos e diminuições de elementos.","Conta"],
+["Plano de contas organiza as contas contábeis.","Plano de contas"],
+["A classificação das contas facilita a escrituração.","Classificação"],
+["O método contábil registra mutações patrimoniais.","Método"],
+["Demonstrações contábeis resumem os registros.","Resumo"],
+["Auditoria aumenta a confiança nas informações.","Confiança"],
+["Análise de balanços transforma números em interpretação.","Interpretação"],
+["O ativo circulante reúne itens de curto prazo.","Circulante"],
+["O ativo não circulante reúne itens de longo prazo.","Não circulante"],
+["O passivo circulante reúne obrigações de curto prazo.","Passivo circulante"],
+["O passivo não circulante reúne obrigações de longo prazo.","Passivo não circulante"],
+["O patrimônio líquido fica no lado das origens.","PL"],
+["A equação patrimonial nunca deve perder o equilíbrio.","Equilíbrio"],
+["Fato contábil sempre tem reflexo patrimonial.","Fato contábil"],
+["Ato administrativo pode virar fato no futuro.","Ato administrativo"],
+["Compra de mercadorias a prazo aumenta ativo e passivo.","Mercadorias"],
+["Compra de mercadorias à vista não altera o PL.","Compra à vista"],
+["Pagamento de aluguel reduz PL por despesa.","Aluguel"],
+["Recebimento de receita aumenta PL.","Receita"],
+["Pagamento de despesa reduz PL.","Despesa"],
+["Receita a receber é direito.","Receita a receber"],
+["Despesa a pagar é obrigação.","Despesa a pagar"],
+["Cliente devedor é ativo.","Cliente"],
+["Fornecedor credor é passivo.","Fornecedor"],
+["Imposto a recuperar é ativo.","Imposto a recuperar"],
+["Imposto a recolher é passivo.","Imposto a recolher"],
+["Salário a pagar é passivo.","Salário"],
+["Seguro pago antecipadamente é ativo.","Seguro"],
+["Aluguel recebido antecipadamente é passivo.","Aluguel antecipado"],
+["Máquinas usadas na operação são imobilizado.","Máquinas"],
+["Marcas e patentes podem ser intangível.","Intangível"],
+["Mercadorias para revenda são estoques.","Mercadorias"],
+["Dinheiro em caixa é ativo disponível.","Disponível"],
+["Contas a receber são direitos.","Contas a receber"],
+["Contas a pagar são obrigações.","Contas a pagar"],
+["Duplicatas a receber são ativo.","Duplicatas"],
+["Duplicatas a pagar são passivo.","Duplicatas"],
+["Receitas aumentam o resultado.","Receitas"],
+["Despesas reduzem o resultado.","Despesas"],
+["Custos estão ligados à produção.","Custos"],
+["Despesa está ligada ao consumo para obter receita.","Despesa"],
+["Custo vira despesa quando o produto é vendido.","Custo"],
+["Estoque vendido vira custo da mercadoria vendida.","CMV"],
+["CMV reduz o resultado.","CMV"],
+["Lucro bruto é receita líquida menos custo.","Lucro bruto"],
+["Lucro líquido é resultado final do período.","Lucro líquido"],
+["A DRE apresenta receitas, custos e despesas.","DRE"],
+["O balanço apresenta bens, direitos, obrigações e PL.","Balanço"],
+["DFC evidencia entradas e saídas de caixa.","DFC"],
+["DMPL mostra mutações no patrimônio líquido.","DMPL"],
+["Notas explicativas complementam as demonstrações.","Notas"],
+["A escrituração registra os fatos em livros próprios.","Livros"],
+["Livro diário registra fatos em ordem cronológica.","Diário"],
+["Livro razão organiza os fatos por conta.","Razão"],
+["Balancete verifica igualdade entre débitos e créditos.","Balancete"],
+["Balancete não substitui demonstração contábil.","Atenção"],
+["Erro de classificação pode não quebrar o balancete.","Pegadinha"],
+["O saldo devedor é comum em contas de ativo.","Saldo devedor"],
+["O saldo credor é comum em passivo e PL.","Saldo credor"],
+["Receitas normalmente têm saldo credor.","Receitas"],
+["Despesas normalmente têm saldo devedor.","Despesas"],
+["Conta retificadora tem natureza oposta ao grupo.","Retificadora"],
+["Depreciação acumulada é retificadora do ativo.","Depreciação"],
+["Ações em tesouraria são retificadoras do PL.","Tesouraria"],
+["Perdas estimadas podem reduzir ativos.","Perdas"],
+["O balanço deve fechar: ativo igual ao passivo total.","Fechamento"],
+["A essência da Contabilidade é informar para decidir.","Resumo"],
+["O patrimônio é o centro de toda a Contabilidade.","Resumo"],
+["Na prova, cuidado com palavras absolutas.","Atenção"],
+["Leia sempre se a questão fala em ativo ou passivo exigível.","Atenção"],
+["Não confunda passivo com passivo total.","Pegadinha"],
+["Não confunda PL positivo com ausência de prejuízo.","Pegadinha"],
+["Não confunda lucro com caixa.","Pegadinha"],
+["Nem toda entrada de caixa é receita.","Pegadinha"],
+["Nem toda saída de caixa é despesa.","Pegadinha"],
+["Empréstimo recebido gera caixa, mas não receita.","Empréstimo"],
+["Pagamento de empréstimo reduz caixa, mas não é despesa principal.","Empréstimo"],
+["Juros sobre empréstimo são despesa financeira.","Juros"],
+["Juros recebidos são receita financeira.","Juros"],
+["Compra de ativo não é despesa imediata, em regra.","Ativo"],
+["Venda de ativo pode gerar ganho ou perda.","Venda de ativo"],
+["Ganho aumenta o resultado.","Ganho"],
+["Perda reduz o resultado.","Perda"],
+["Proprietário investindo na empresa aumenta o PL.","Investimento"],
+["Retirada de sócio reduz o PL.","Retirada"],
+["Dividendos não são despesa da empresa.","Dividendos"],
+["Dividendos são distribuição do resultado.","Dividendos"],
+["Reserva de lucro é lucro mantido no PL.","Reserva"],
+["Capital integralizado entra no PL.","Capital"],
+["Capital a integralizar reduz o PL.","Capital a integralizar"],
+["O ativo deve representar recurso controlado pela entidade.","Ativo"],
+["Passivo decorre de obrigação presente.","Passivo"],
+["PL é o interesse residual nos ativos após deduzir passivos.","PL"],
+["Recurso controlado não precisa ser propriedade formal em todos os casos.","Controle"],
+["Obrigação presente pode decorrer de evento passado.","Passivo"],
+["Benefício econômico futuro é essencial ao ativo.","Ativo"],
+["Saída de recursos é característica do passivo.","Passivo"],
+["Receita aumenta benefícios econômicos.","Receita"],
+["Despesa reduz benefícios econômicos.","Despesa"],
+["A prova costuma trocar conceito de objeto e finalidade.","Pegadinha"],
+["Objeto é patrimônio; finalidade é informação útil.","Macete"],
+["Ativo é aplicação; passivo e PL são origem.","Macete"],
+["Bens + direitos - obrigações = PL.","Macete"],
+["Passivo a descoberto: obrigações maiores que bens e direitos.","Macete"],
+["Revisão boa é revisão objetiva e repetida.","Estratégia"],
+["Leia uma dica por vez e avance sem pressa.","Estratégia"],
+["Marque mentalmente as pegadinhas de PL negativo.","Estratégia"],
+["Reforce natureza das contas antes da prova.","Estratégia"],
+["Revise ativo, passivo, PL, receitas e despesas.","Estratégia"],
+["Na dúvida, volte para a equação patrimonial.","Estratégia"]
+];
+
+let atual = Number(localStorage.getItem("dicaAtual")) || 0;
+
+const badge = document.getElementById("badge");
+const tip = document.getElementById("tip");
+const keyword = document.getElementById("keyword");
+const progressText = document.getElementById("progressText");
+const barFill = document.getElementById("barFill");
+const card = document.getElementById("card");
+const grid = document.getElementById("grid");
+
+function render(){
+  badge.textContent = "DICA " + (atual + 1) + " DE " + dicas.length;
+  tip.textContent = dicas[atual][0];
+  keyword.textContent = "📌 " + dicas[atual][1];
+  progressText.textContent = "Progresso: " + (atual + 1) + " / " + dicas.length;
+  barFill.style.width = ((atual + 1) / dicas.length * 100) + "%";
+  localStorage.setItem("dicaAtual", atual);
+  updateGrid();
+}
+
+function nextTip(){
+  atual = atual < dicas.length - 1 ? atual + 1 : 0;
+  animate();
+  render();
+}
+
+function prevTip(){
+  atual = atual > 0 ? atual - 1 : dicas.length - 1;
+  animate();
+  render();
+}
+
+function restart(){
+  atual = 0;
+  render();
+}
+
+function goToTip(index){
+  atual = index;
+  animate();
+  render();
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function animate(){
+  card.style.transform = "scale(.96)";
+  card.style.opacity = ".65";
+  setTimeout(()=>{
+    card.style.transform = "scale(1)";
+    card.style.opacity = "1";
+  },160);
+}
+
+function createGrid(){
+  grid.innerHTML = "";
+  for(let i = 0; i < dicas.length; i++){
+    const div = document.createElement("div");
+    div.className = "num";
+    div.textContent = i + 1;
+    div.onclick = () => goToTip(i);
+    grid.appendChild(div);
+  }
+}
+
+function updateGrid(){
+  const nums = document.querySelectorAll(".num");
+  nums.forEach((n,i)=>{
+    n.classList.toggle("active", i === atual);
+  });
+}
+
+let startX = 0;
+
+card.addEventListener("touchstart", e=>{
+  startX = e.touches[0].clientX;
+});
+
+card.addEventListener("touchend", e=>{
+  let endX = e.changedTouches[0].clientX;
+  if(startX - endX > 50) nextTip();
+  if(endX - startX > 50) prevTip();
+});
+
+createGrid();
+render();
+</script>
+
+</body>
+</html>
